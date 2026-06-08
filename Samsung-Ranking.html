@@ -1,0 +1,204 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung TV DE – Channel Ranking Jan–Apr 2026</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #1a1a2e; font-size: 22px; margin-bottom: 5px; }
+        p.sub { text-align: center; color: #555; font-size: 13px; margin-bottom: 20px; }
+        #chart { background: white; border-radius: 12px; padding: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .note { text-align: center; font-size: 11px; color: #888; margin-top: 10px; }
+        .hint { text-align: center; font-size: 12px; color: #3a86ff; margin-bottom: 8px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>📺 Samsung TV DE – Channel Ranking Entwicklung</h1>
+    <p class="sub">Januar 2026 bis April 2026 | Plattform: Samsung TV | Land: DE<br>
+    <strong>Hinweis:</strong> Niedrigere Zahl = besserer Rang</p>
+    <p class="hint">💡 Klick auf einen Kanalnamen in der Legende → nur dieser wird hervorgehoben. Nochmal klicken → alle wieder sichtbar.</p>
+    <div id="chart"></div>
+    <p class="note">Quelle: April 2026 Rank.xlsx | Hover über die Linien für Details</p>
+
+    <script>
+        const months = ['Jan 2026', 'Feb 2026', 'März 2026', 'Apr 2026'];
+
+        const channels = [
+            { name: 'DDR TV-Archiv',                   ranks: [16, 19, 18, 18] },
+            { name: 'Grjngo',                           ranks: [22, 24, 25, 28] },
+            { name: 'AMC Reality',                      ranks: [30, 29, 32, 32] },
+            { name: 'All Romance',                      ranks: [47, 43, 42, 42] },
+            { name: 'Tierwelt',                         ranks: [33, 41, 38, 45] },
+            { name: 'Hochspannung',                     ranks: [42, 47, 48, 46] },
+            { name: 'just.fishing',                     ranks: [98, 98, 116, 73] },
+            { name: 'One Terra',                        ranks: [64, 66, 72, 76] },
+            { name: 'Fabella',                          ranks: [75, 82, 74, 78] },
+            { name: 'Tempora',                          ranks: [109, 92, 83, 80] },
+            { name: 'Fantasja',                         ranks: [90, 95, 100, 87] },
+            { name: 'Spiegel TV action+crime',          ranks: [103, 111, 98, 103] },
+            { name: 'Artflix',                          ranks: [89, 88, 93, 105] },
+            { name: 'Schnell ermittelt & Cop stories',  ranks: [148, 128, 97, 107] },
+            { name: 'Deluxe Summertime',                ranks: [null, null, null, 108] },
+            { name: 'Netzkino',                         ranks: [94, 110, 107, 110] },
+            { name: 'StoryZoo & Friends',               ranks: [100, 99, 108, 114] },
+            { name: 'Xplore',                           ranks: [134, 148, 142, 119] },
+            { name: 'Herzfrequenz',                     ranks: [117, 102, 124, 123] },
+            { name: 'auto motor und sport',             ranks: [122, 126, 127, 124] },
+            { name: 'Deluxe Deutschpop',                ranks: [136, 137, 131, 133] },
+            { name: 'GoldStar TV',                      ranks: [138, 142, 139, 135] },
+            { name: 'SPIEGEL TV',                       ranks: [141, 141, 148, 136] },
+            { name: 'Just Cooking',                     ranks: [145, 143, 147, 141] },
+            { name: 'Sportdigital Free',                ranks: [146, 147, 140, 143] },
+            { name: 'Höhenrausch',                      ranks: [155, 90, 118, 149] },
+            { name: 'Deluxe Lounge HD',                 ranks: [152, 146, 150, 152] },
+            { name: 'Schlosshotel Orth',                ranks: [143, 144, 149, 155] },
+            { name: 'Abschnitt 40 / GSG9',              ranks: [150, 149, 151, 156] },
+            { name: 'Crimify',                          ranks: [166, 158, 159, 160] },
+            { name: 'Vier Frauen & ein Todesfall',      ranks: [93, 124, 156, 161] },
+            { name: 'Moconomy',                         ranks: [129, 152, 163, 166] },
+            { name: 'AMC Stories',                      ranks: [158, 157, 168, 177] },
+        ];
+
+        const colors = [
+            '#e63946','#2a9d8f','#e9c46a','#264653','#f4a261',
+            '#457b9d','#a8dadc','#6d6875','#b5838d','#00b4d8',
+            '#90e0ef','#023e8a','#d62828','#f77f00','#fcbf49',
+            '#eae2b7','#606c38','#bc6c25','#dda15e','#3a86ff',
+            '#8338ec','#ff006e','#fb5607','#ffbe0b','#00f5d4',
+            '#9b2226','#ae2012','#bb3e03','#ca6702','#ee9b00',
+            '#94d2bd','#0a9396','#005f73'
+        ];
+
+        // Traces erstellen
+        const traces = channels.map((ch, i) => ({
+            x: months,
+            y: ch.ranks,
+            mode: 'lines+markers',
+            name: ch.name,
+            line: { color: colors[i % colors.length], width: 2.5 },
+            marker: { size: 7, color: colors[i % colors.length] },
+            connectgaps: true,
+            hovertemplate: `<b>${ch.name}</b><br>%{x}: Rang %{y}<extra></extra>`
+        }));
+
+        const layout = {
+            height: 700,
+            margin: { t: 20, b: 80, l: 70, r: 20 },
+            xaxis: {
+                title: 'Monat',
+                tickfont: { size: 13 },
+                gridcolor: '#e0e0e0'
+            },
+            yaxis: {
+                title: 'Rang (niedriger = besser)',
+                autorange: 'reversed',
+                tickmode: 'linear',
+                tick0: 10,
+                dtick: 10,
+                tickfont: { size: 12 },
+                gridcolor: '#e0e0e0',
+                zeroline: false
+            },
+            legend: {
+                orientation: 'v',
+                x: 1.01,
+                y: 1,
+                font: { size: 11 },
+                bgcolor: 'rgba(255,255,255,0.8)',
+                bordercolor: '#ddd',
+                borderwidth: 1,
+                itemclick: false,      // Standard-Plotly-Klick deaktivieren
+                itemdoubleclick: false
+            },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            hovermode: 'closest'
+        };
+
+        const config = {
+            responsive: true,
+            displayModeBar: true,
+            modeBarButtonsToRemove: ['lasso2d', 'select2d'],
+            toImageButtonOptions: { format: 'png', filename: 'Samsung_TV_DE_Ranking_2026' }
+        };
+
+        Plotly.newPlot('chart', traces, layout, config);
+
+        // --- Custom Legend Click Logik ---
+        let activeIndex = null; // null = alle aktiv
+
+        document.getElementById('chart').on('plotly_legendclick', function(data) {
+            const clickedIdx = data.curveNumber;
+            const chartDiv = document.getElementById('chart');
+            const totalTraces = channels.length;
+
+            if (activeIndex === clickedIdx) {
+                // Nochmal geklickt → alle zurücksetzen
+                activeIndex = null;
+                const update = {
+                    'line.opacity': Array(totalTraces).fill(1),
+                    'marker.opacity': Array(totalTraces).fill(1),
+                    'line.width': Array(totalTraces).fill(2.5),
+                    'opacity': Array(totalTraces).fill(1)
+                };
+                Plotly.restyle(chartDiv, update);
+            } else {
+                // Neuen Kanal hervorheben
+                activeIndex = clickedIdx;
+
+                const lineOpacity = [];
+                const markerOpacity = [];
+                const lineWidth = [];
+                const traceOpacity = [];
+
+                for (let i = 0; i < totalTraces; i++) {
+                    if (i === clickedIdx) {
+                        lineOpacity.push(1);
+                        markerOpacity.push(1);
+                        lineWidth.push(4);
+                        traceOpacity.push(1);
+                    } else {
+                        lineOpacity.push(0.08);
+                        markerOpacity.push(0.08);
+                        lineWidth.push(1);
+                        traceOpacity.push(0.08);
+                    }
+                }
+
+                Plotly.restyle(chartDiv, {
+                    'line.opacity': lineOpacity,
+                    'marker.opacity': markerOpacity,
+                    'line.width': lineWidth,
+                    'opacity': traceOpacity
+                });
+            }
+
+            return false; // Verhindert Standard-Plotly-Verhalten (Ein-/Ausblenden)
+        });
+    </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
